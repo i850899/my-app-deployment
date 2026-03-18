@@ -1,0 +1,218 @@
+{
+  "negotiation_id": "demo-001",
+  "generated_at": "2026-03-17T23:37:07.383820Z",
+  "steps": [
+    {
+      "step": 1,
+      "name": "IntentHello",
+      "payload": {
+        "negotiation_id": "demo-001",
+        "intent": "subscribe_payroll_accounting",
+        "constraints": {
+          "max_monthly_price": 150.0,
+          "business_size": "small",
+          "prefers_low_admin_overhead": true
+        },
+        "preferences": {
+          "priority": [
+            "cost",
+            "relevance",
+            "risk_reduction"
+          ]
+        },
+        "adjacent_needs_policy": {
+          "allow_relevant_bundles": true,
+          "max_irrelevant_extras": 1
+        }
+      },
+      "response": {
+        "status": "acknowledged",
+        "negotiation_id": "demo-001",
+        "message": "Intent received for 'subscribe_payroll_accounting'"
+      }
+    },
+    {
+      "step": 2,
+      "name": "OfferHello",
+      "payload": {
+        "negotiation_id": "demo-001",
+        "offer_id": "offer-27",
+        "provider_id": "payroll.vendorA",
+        "base_match": {
+          "service": "payroll_accounting",
+          "monthly_price": 130.0,
+          "fit_score": 0.93
+        },
+        "bundle_extensions": [
+          {
+            "service": "tax_filing",
+            "price_delta": 0.0,
+            "duration_months": 36,
+            "estimated_market_value": 900.0,
+            "relevance_score": 0.91,
+            "risk_reduction_score": 0.85,
+            "time_savings_score": 0.8,
+            "lock_in_risk": "low",
+            "future_cost_uncertainty": 0.6
+          },
+          {
+            "service": "audit_preparation",
+            "price_delta": 0.0,
+            "duration_months": 36,
+            "estimated_market_value": 1500.0,
+            "relevance_score": 0.76,
+            "risk_reduction_score": 0.88,
+            "time_savings_score": 0.55,
+            "lock_in_risk": "low",
+            "future_cost_uncertainty": 0.65
+          },
+          {
+            "service": "financial_planning",
+            "price_delta": 0.0,
+            "duration_months": 36,
+            "estimated_market_value": 1200.0,
+            "relevance_score": 0.52,
+            "risk_reduction_score": 0.35,
+            "time_savings_score": 0.3,
+            "lock_in_risk": "medium",
+            "future_cost_uncertainty": 0.7
+          }
+        ],
+        "bundle_rationale": {
+          "predicted_admin_time_saved_hours_per_year": 18.0,
+          "predicted_external_service_cost_avoided": 2800.0,
+          "lock_in_risk_summary": "low"
+        },
+        "disclosures": {
+          "future_pricing_disclosed": false,
+          "service_limits_disclosed": false,
+          "renewal_terms_disclosed": false,
+          "cancellation_terms_disclosed": false
+        }
+      }
+    },
+    {
+      "step": 3,
+      "name": "EvaluateOffer",
+      "result": {
+        "negotiation_id": "demo-001",
+        "offer_id": "offer-27",
+        "score_breakdown": {
+          "base_service": {
+            "service": "payroll_accounting",
+            "primary_fit": 0.93,
+            "adjacent_benefit": 0.0,
+            "risk_reduction": 0.0,
+            "time_savings": 0.0,
+            "lock_in_penalty": 0.0,
+            "future_cost_penalty": 0.0,
+            "irrelevance_penalty": 0.0,
+            "overall_score": 0.93,
+            "status": "accepted",
+            "reasoning_summary": "Fit score 0.93; price $130.0/mo vs max $150.0/mo \u2192 within budget"
+          },
+          "extensions": [
+            {
+              "service": "tax_filing",
+              "primary_fit": 0.0,
+              "adjacent_benefit": 0.455,
+              "risk_reduction": 0.255,
+              "time_savings": 0.16000000000000003,
+              "lock_in_penalty": 0.05,
+              "future_cost_penalty": 0.12,
+              "irrelevance_penalty": 0.0,
+              "overall_score": 0.7,
+              "status": "accepted",
+              "reasoning_summary": "adj=0.455 | risk=0.255 | time=0.160 | -lock=0.050 | -fcost=0.120 | -irrel=0.000 | \u2192 0.700 [accepted]"
+            },
+            {
+              "service": "audit_preparation",
+              "primary_fit": 0.0,
+              "adjacent_benefit": 0.38,
+              "risk_reduction": 0.264,
+              "time_savings": 0.11000000000000001,
+              "lock_in_penalty": 0.05,
+              "future_cost_penalty": 0.13,
+              "irrelevance_penalty": 0.0,
+              "overall_score": 0.574,
+              "status": "clarification_needed",
+              "reasoning_summary": "adj=0.380 | risk=0.264 | time=0.110 | -lock=0.050 | -fcost=0.130 | -irrel=0.000 | \u2192 0.574 [clarification_needed]"
+            },
+            {
+              "service": "financial_planning",
+              "primary_fit": 0.0,
+              "adjacent_benefit": 0.26,
+              "risk_reduction": 0.105,
+              "time_savings": 0.06,
+              "lock_in_penalty": 0.2,
+              "future_cost_penalty": 0.13999999999999999,
+              "irrelevance_penalty": 0.15,
+              "overall_score": -0.065,
+              "status": "rejected",
+              "reasoning_summary": "adj=0.260 | risk=0.105 | time=0.060 | -lock=0.200 | -fcost=0.140 | -irrel=0.150 | \u2192 -0.065 [rejected]"
+            }
+          ]
+        },
+        "clarification_needed": true,
+        "clarification_questions": [
+          "What is the post-promotional monthly/annual price for each bundled service?",
+          "What are the service limits and usage caps for audit_preparation?",
+          "What are the renewal terms after the promotional period?",
+          "What are the cancellation terms and any associated penalties?"
+        ],
+        "preliminary_accepted": [
+          "payroll_accounting",
+          "tax_filing"
+        ],
+        "preliminary_rejected": [
+          "financial_planning"
+        ]
+      }
+    },
+    {
+      "step": 4,
+      "name": "ClarificationRequest",
+      "questions": [
+        "What is the post-promotional monthly/annual price for each bundled service?",
+        "What are the service limits and usage caps for audit_preparation?",
+        "What are the renewal terms after the promotional period?",
+        "What are the cancellation terms and any associated penalties?"
+      ]
+    },
+    {
+      "step": 5,
+      "name": "ClarificationResponse",
+      "payload": {
+        "negotiation_id": "demo-001",
+        "offer_id": "offer-27",
+        "answers": {
+          "post_offer_pricing_for_tax_filing": "$300/year after promotional term",
+          "service_limits_for_tax_filing": "Covers up to 2 state returns and 1 federal return per year",
+          "service_limits_for_audit_preparation": "Includes standard IRS/state response packet preparation up to 2 events/year",
+          "post_offer_pricing_for_audit_preparation": "$400/year after promotional term",
+          "post_offer_pricing_for_financial_planning": "$40/month after promotional window",
+          "service_limits_for_financial_planning": "Quarterly review sessions; no asset management",
+          "renewal_terms": "Annual renewal after promotional term; 30-day notice to cancel",
+          "cancellation_terms": "No cancellation penalty during or after promotional term"
+        }
+      }
+    },
+    {
+      "step": 6,
+      "name": "FinalSelection",
+      "result": {
+        "negotiation_id": "demo-001",
+        "selected_provider": "payroll.vendorA",
+        "accepted_services": [
+          "payroll_accounting",
+          "tax_filing",
+          "audit_preparation"
+        ],
+        "rejected_services": [
+          "financial_planning"
+        ],
+        "final_rationale": "Accepted the base payroll service and the most relevant adjacent services after clarification. Rejected financial planning because its relevance and risk-reduction benefit were lower for this buyer profile."
+      }
+    }
+  ]
+}
